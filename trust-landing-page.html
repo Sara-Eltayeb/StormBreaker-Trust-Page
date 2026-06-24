@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StormBreaker Studios - Trust & Transparency</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy:  #0f172a;
+      --slate: #1e293b;
+      --blue:  #3b82f6;
+      --cyan:  #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray-50: #f1f5f9;
+      --gray-100: #e2e8f0;
+      --gray-300: #94a3b8;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --purple: #a855f7;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15,23,42,0.08);
+      --shadow-md: 0 4px 20px rgba(15,23,42,0.10);
+      --shadow-lg: 0 12px 40px rgba(15,23,42,0.12);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--slate);
+      background: var(--off-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Focus / Accessibility --- */
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* --- Navigation --- */
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-300);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 16px;
+        gap: 4px;
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* --- Animations --- */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-on-scroll-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .animate-on-scroll-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* --- Hero --- */
+
+    .hero {
+      padding: 160px 24px 100px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.10) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(6,182,212,0.08) 0%, transparent 60%);
+    }
+
+    .hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(59,130,246,0.15);
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      border: 1px solid rgba(59,130,246,0.25);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--gray-300);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-stat .label {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 130px 20px 70px;
+      }
+
+      .hero-stats {
+        gap: 32px;
+      }
+
+      .hero-stat .number {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* --- Section common --- */
+
+    section {
+      padding: 90px 24px;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(59,130,246,0.08);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .section-subtitle.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-title.center {
+      text-align: center;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* --- Intro / Mission --- */
+
+    .intro {
+      background: var(--white);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .intro-text h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .intro-text p {
+      color: var(--gray-500);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .intro-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .intro-card {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--gray-50);
+      transition: var(--transition);
+    }
+
+    .intro-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .intro-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .intro-card h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .intro-card p {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .intro-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Trust Badges --- */
+
+    .badges-section {
+      background: var(--slate);
+    }
+
+    .badges-section .section-title,
+    .badges-section .section-subtitle {
+      color: var(--white);
+    }
+
+    .badges-section .section-subtitle {
+      color: var(--gray-300);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .badge-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .badge-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(59,130,246,0.30);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.20);
+    }
+
+    .badge-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .badge-card:nth-child(1) .badge-icon {
+      background: rgba(59,130,246,0.15);
+    }
+
+    .badge-card:nth-child(2) .badge-icon {
+      background: rgba(16,185,129,0.15);
+    }
+
+    .badge-card:nth-child(3) .badge-icon {
+      background: rgba(6,182,212,0.15);
+    }
+
+    .badge-card:nth-child(4) .badge-icon {
+      background: rgba(168,85,247,0.15);
+    }
+
+    .badge-name {
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .badge-desc {
+      color: var(--gray-300);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .badges-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* --- Feature sections --- */
+
+    .feature-section {
+      background: var(--white);
+    }
+
+    .feature-section.alt {
+      background: var(--off-white);
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    .feature.reverse {
+      direction: rtl;
+    }
+
+    .feature.reverse > * {
+      direction: ltr;
+    }
+
+    .feature-visual {
+      position: relative;
+    }
+
+    .feature-visual .mockup {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .feature-visual .mockup:hover {
+      box-shadow: 0 16px 48px rgba(15,23,42,0.18);
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .mockup-dot.red { background: #ef4444; }
+    .mockup-dot.yellow { background: #f59e0b; }
+    .mockup-dot.green { background: #10b981; }
+
+    .mockup-title {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+
+    .feature-content h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .feature-content p {
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--gray-700);
+    }
+
+    .feature-list li .check {
+      color: var(--emerald);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .feature, .feature.reverse {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        direction: ltr;
+      }
+
+      .feature.reverse > * {
+        direction: ltr;
+      }
+    }
+
+    /* --- Mockup: Pricing Table --- */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pricing-item {
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      padding: 16px 12px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+
+    .pricing-item:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-2px);
+    }
+
+    .pricing-item .item-name {
+      color: var(--gray-300);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .pricing-item .item-price {
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .pricing-item .item-price span {
+      color: var(--emerald);
+      font-size: 0.75rem;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pricing-item .item-chance {
+      font-size: 0.7rem;
+      color: var(--cyan);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* --- Mockup: Probability Dashboard --- */
+
+    .prob-table {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 1fr 60px 70px;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .prob-row:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .prob-row .item {
+      color: var(--gray-300);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .prob-row .bar-wrap {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .prob-row .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .prob-row .pct {
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .prob-row .rarity-common .bar-fill { background: var(--gray-500); width: 55%; }
+    .prob-row .rarity-rare .bar-fill { background: var(--blue); width: 30%; }
+    .prob-row .rarity-epic .bar-fill { background: var(--purple); width: 12%; }
+    .prob-row .rarity-legendary .bar-fill { background: var(--amber); width: 3%; }
+
+    /* --- Mockup: AI Transparency --- */
+
+    .ai-badge {
+      background: rgba(59,130,246,0.10);
+      border: 1px solid rgba(59,130,246,0.20);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .ai-badge .emoji-big {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .ai-badge .ai-label {
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ai-badge .ai-desc {
+      color: var(--gray-400);
+      font-size: 0.75rem;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .ai-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ai-log-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: var(--gray-300);
+      line-height: 1.5;
+      transition: var(--transition);
+    }
+
+    .ai-log-entry:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .ai-log-entry .time {
+      color: var(--cyan);
+      font-weight: 600;
+      flex-shrink: 0;
+      min-width: 80px;
+    }
+
+    .ai-guarantee {
+      margin-top: 12px;
+      padding: 14px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.15);
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--emerald);
+      font-weight: 600;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    /* --- GDPR / Privacy Section --- */
+
+    .gdpr-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .gdpr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .gdpr-btn.primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(59,130,246,0.25);
+    }
+
+    .gdpr-btn.primary:hover,
+    .gdpr-btn.primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(59,130,246,0.35);
+    }
+
+    .gdpr-btn.secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--gray-100);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .gdpr-btn.secondary:hover,
+    .gdpr-btn.secondary:focus-visible {
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-2px);
+    }
+
+    .gdpr-btn.danger {
+      background: rgba(239,68,68,0.10);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.20);
+    }
+
+    .gdpr-btn.danger:hover,
+    .gdpr-btn.danger:focus-visible {
+      background: rgba(239,68,68,0.18);
+      transform: translateY(-2px);
+    }
+
+    .gdpr-rights {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .gdpr-right {
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .gdpr-right .icon {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .gdpr-right h5 {
+      color: var(--gray-100);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .gdpr-right p {
+      color: var(--gray-500);
+      font-size: 0.7rem;
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .gdpr-rights {
+        grid-template-columns: 1fr;
+      }
+
+      .gdpr-actions {
+        flex-direction: column;
+      }
+
+      .gdpr-btn {
+        justify-content: center;
+      }
+    }
+
+    /* --- Player Testimonials --- */
+
+    .testimonials-section {
+      background: var(--white);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--off-white);
+      border: 1px solid var(--gray-50);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-100);
+    }
+
+    .testimonial-stars {
+      color: var(--amber);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-quote {
+      color: var(--gray-700);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-quote::before {
+      content: '\201C';
+      font-size: 2rem;
+      color: var(--blue);
+      line-height: 0;
+      vertical-align: -6px;
+      margin-right: 4px;
+      font-style: normal;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 16px;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .testimonial-info .name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .testimonial-info .game {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* --- CTA --- */
+
+    .cta-section {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: var(--gray-300);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(59,130,246,0.30);
+    }
+
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59,130,246,0.40);
+    }
+
+    .cta-note {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      margin-top: 20px;
+    }
+
+    /* --- Footer --- */
+
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    footer .games {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    footer .games span {
+      color: var(--gray-300);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="StormBreaker Studios home">
+        <span class="logo-icon" aria-hidden="true">SB</span>
+        StormBreaker Studios
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="#pricing" role="menuitem">Pricing</a></li>
+        <li role="none"><a href="#rewards" role="menuitem">Rewards</a></li>
+        <li role="none"><a href="#ai" role="menuitem">AI</a></li>
+        <li role="none"><a href="#privacy" role="menuitem">Privacy</a></li>
+        <li role="none"><a href="#testimonials" role="menuitem">Testimonials</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Trust &amp; Transparency</div>
+      <h1>Play with <span>confidence</span>. Every time.</h1>
+      <p>StormBreaker Studios is built on a simple promise: you deserve to know exactly what you are getting, how your data is used, and how our systems work. No fine print. No hidden odds. No surprises.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="number">2M+</div>
+          <div class="label">Downloads Across 3 Games</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">100%</div>
+          <div class="label">Transparent Pricing</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">4.8</div>
+          <div class="label">Trust Rating (Since Relaunch)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="intro-text animate-on-scroll">
+          <div class="section-label">Our Promise</div>
+          <h2>Trust is not a feature. It is our foundation.</h2>
+          <p>Every mobile game makes promises. StormBreaker Studios is the studio that keeps them. After listening to our players across Shadow Siege, Gemcraft Duels, and Rune Runners, we rebuilt our approach to monetisation, rewards, data, and AI from the ground up.</p>
+          <p>What you see is what you get. What you earn is yours. What you share is protected. And how everything works is explained in plain language you can actually read in under a minute.</p>
+        </div>
+        <div class="intro-cards">
+          <div class="intro-card animate-on-scroll">
+            <div class="icon">&#x1F4B0;</div>
+            <h4>Clear Pricing</h4>
+            <p>Every item shows its exact cost and contents before you buy.</p>
+          </div>
+          <div class="intro-card animate-on-scroll">
+            <div class="icon">&#x1F3B2;</div>
+            <h4>Known Odds</h4>
+            <p>Every reward screen displays drop rates in real time.</p>
+          </div>
+          <div class="intro-card animate-on-scroll">
+            <div class="icon">&#x1F6E1;&#xFE0F;</div>
+            <h4>Your Data, Your Call</h4>
+            <p>Full privacy controls you can change any time.</p>
+          </div>
+          <div class="intro-card animate-on-scroll">
+            <div class="icon">&#x1F916;</div>
+            <h4>Honest AI</h4>
+            <p>When AI is involved, we tell you exactly how and why.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges -->
+  <section class="badges-section" id="badges">
+    <div class="section-inner center">
+      <div class="section-label">Trust Indicators</div>
+      <h2 class="section-title center">Verified by players. Certified by standards.</h2>
+      <p class="section-subtitle center">Every badge represents a real commitment we have made and verified. No greenwashing. No empty seals.</p>
+      <div class="badges-grid">
+        <div class="badge-card animate-on-scroll">
+          <div class="badge-icon">&#x1F6E1;&#xFE0F;</div>
+          <div class="badge-name">GDPR Compliant</div>
+          <div class="badge-desc">Full compliance with EU data protection regulations. Your data is handled with care and transparency at every step.</div>
+        </div>
+        <div class="badge-card animate-on-scroll">
+          <div class="badge-icon">&#x2696;&#xFE0F;</div>
+          <div class="badge-name">Fair Play Certified</div>
+          <div class="badge-desc">All reward probabilities are published and independently verifiable. What you see is exactly what you get.</div>
+        </div>
+        <div class="badge-card animate-on-scroll">
+          <div class="badge-icon">&#x1F916;</div>
+          <div class="badge-name">AI Transparency Enabled</div>
+          <div class="badge-desc">Every AI system in our games is documented, toggleable, and never used to manipulate your spending.</div>
+        </div>
+        <div class="badge-card animate-on-scroll">
+          <div class="badge-icon">&#x1F512;</div>
+          <div class="badge-name">Player Data Protected</div>
+          <div class="badge-desc">End-to-end encryption, no unnecessary data collection, and one-click data export or deletion.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Transparent Pricing Section -->
+  <section class="feature-section" id="pricing">
+    <div class="section-inner">
+      <div class="section-label">Recommendation 1</div>
+      <h2 class="section-title">Transparent Pricing</h2>
+      <p class="section-subtitle">Every purchase shows you exactly what you are getting, what it costs in your currency, and the probability of each item before you confirm. No mystery boxes. No hidden fees. No surprises.</p>
+
+      <div class="feature">
+        <div class="feature-visual animate-on-scroll-left">
+          <div class="mockup">
+            <div class="mockup-header">
+              <span class="mockup-dot red"></span>
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-dot green"></span>
+              <span class="mockup-title">Shadow Siege -- Gear Bundle</span>
+            </div>
+            <div class="pricing-grid">
+              <div class="pricing-item">
+                <div class="item-name">Starter Pack</div>
+                <div class="item-price">EUR 1.99 <span>1,200 Gold + 2 Common Items</span></div>
+                <div class="item-chance">&#x2713; Contents shown before purchase</div>
+              </div>
+              <div class="pricing-item">
+                <div class="item-name">Warrior Bundle</div>
+                <div class="item-price">EUR 4.99 <span>1 Rare (30%) + 3 Common (70%)</span></div>
+                <div class="item-chance">&#x2713; Exact drop rates displayed</div>
+              </div>
+              <div class="pricing-item">
+                <div class="item-name">Legendary Offer</div>
+                <div class="item-price">EUR 9.99 <span>1 Legendary (3%) + 5 Epic+ Guaranteed</span></div>
+                <div class="item-chance">&#x2713; Worst case shown before buy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content animate-on-scroll-right">
+          <h3>Know the price. Know the odds. Every time.</h3>
+          <p>Every purchase screen across Shadow Siege, Gemcraft Duels, and Rune Runners now includes a clear price tag in your local currency, a full list of contents, and the exact probability of each item tier. If there is a rare or legendary item in the pool, you see the number before you pay.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#x2713;</span> Local currency shown on every purchase button</li>
+            <li><span class="check">&#x2713;</span> Item pool and drop rates visible before confirmation</li>
+            <li><span class="check">&#x2713;</span> Worst-case outcome displayed for randomised bundles</li>
+            <li><span class="check">&#x2713;</span> Full purchase history accessible from the settings menu</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Reward Probability Transparency -->
+  <section class="feature-section alt" id="rewards">
+    <div class="section-inner">
+      <div class="section-label">Recommendation 2</div>
+      <h2 class="section-title">Reward Probability Transparency</h2>
+      <p class="section-subtitle">Every loot source in every game shows its exact drop rates in real time. No hidden probabilities. No rigged systems. Just honest odds you can see and verify.</p>
+
+      <div class="feature reverse">
+        <div class="feature-visual animate-on-scroll-right">
+          <div class="mockup">
+            <div class="mockup-header">
+              <span class="mockup-dot red"></span>
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-dot green"></span>
+              <span class="mockup-title">Rune Runners -- Global Drop Rates</span>
+            </div>
+            <div class="prob-table">
+              <div class="prob-row rarity-common">
+                <span class="item">Common</span>
+                <div class="bar-wrap"><div class="bar-fill"></div></div>
+                <span class="pct">55%</span>
+              </div>
+              <div class="prob-row rarity-rare">
+                <span class="item">Rare</span>
+                <div class="bar-wrap"><div class="bar-fill"></div></div>
+                <span class="pct">30%</span>
+              </div>
+              <div class="prob-row rarity-epic">
+                <span class="item">Epic</span>
+                <div class="bar-wrap"><div class="bar-fill"></div></div>
+                <span class="pct">12%</span>
+              </div>
+              <div class="prob-row rarity-legendary">
+                <span class="item">Legendary</span>
+                <div class="bar-wrap"><div class="bar-fill"></div></div>
+                <span class="pct">3%</span>
+              </div>
+            </div>
+            <div style="margin-top:12px;padding:10px 12px;background:rgba(16,185,129,0.08);border-radius:8px;font-size:0.75rem;color:var(--emerald);text-align:center;">
+              Your last 100 chests: 56 Common, 29 Rare, 12 Epic, 3 Legendary (matches expected distribution)
+            </div>
+          </div>
+        </div>
+        <div class="feature-content animate-on-scroll-left">
+          <h3>See every drop rate. Track your luck.</h3>
+          <p>The Reward Probability Dashboard lives in the game menu and shows the exact drop rates for every item source in the game. You can see your personal opening history and compare actual results against the stated probabilities. No more wondering if the system is fair.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#x2713;</span> Live drop rates for every chest, box, and reward source</li>
+            <li><span class="check">&#x2713;</span> Personal opening history with actual versus stated rates</li>
+            <li><span class="check">&#x2713;</span> Guaranteed drop tracking (pity timers shown in real time)</li>
+            <li><span class="check">&#x2713;</span> Available from the main menu in all three games</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AI Transparency Section -->
+  <section class="feature-section" id="ai">
+    <div class="section-inner">
+      <div class="section-label">Recommendation 3</div>
+      <h2 class="section-title">AI Transparency</h2>
+      <p class="section-subtitle">StormBreaker uses AI to personalise recommendations and improve your gameplay experience. We want you to know exactly when AI is involved, how it works, and the one thing it will never do.</p>
+
+      <div class="feature">
+        <div class="feature-visual animate-on-scroll-left">
+          <div class="mockup">
+            <div class="mockup-header">
+              <span class="mockup-dot red"></span>
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-dot green"></span>
+              <span class="mockup-title">AI Transparency Log -- Active Systems</span>
+            </div>
+            <div class="ai-badge">
+              <div class="emoji-big">&#x1F916;</div>
+              <div class="ai-label">AI systems active in this session</div>
+              <div class="ai-desc">StormBreaker uses AI for three purposes only. Each one is listed below with a plain explanation.</div>
+            </div>
+            <div class="ai-log">
+              <div class="ai-log-entry">
+                <span class="time">Recommendations</span>
+                AI suggests content and items based on your play style. You can opt out at any time. Your purchase decisions are always yours.
+              </div>
+              <div class="ai-log-entry">
+                <span class="time">Difficulty Balance</span>
+                AI adjusts enemy strength and challenge to keep the game fair and enjoyable. You can disable this in settings.
+              </div>
+              <div class="ai-log-entry">
+                <span class="time">Matchmaking</span>
+                AI pairs you with players of similar skill level. No personal data is used beyond your performance history.
+              </div>
+            </div>
+            <div class="ai-guarantee">
+              &#x2713; AI never makes purchasing decisions for you. You remain in control at all times.
+            </div>
+          </div>
+        </div>
+        <div class="feature-content animate-on-scroll-right">
+          <h3>AI serves you. It does not decide for you.</h3>
+          <p>StormBreaker uses AI for one purpose only: to make your experience better. AI personalises recommendations, balances difficulty, and powers fair matchmaking. It never makes purchasing decisions. It never manipulates spending. It never profiles you without your knowledge.</p>
+          <p>Every AI system in our games is documented in plain language. You can see what it does, what data it uses, and how to turn it off. You remain in control at all times.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#x2713;</span> AI is used only to personalise recommendations and improve gameplay</li>
+            <li><span class="check">&#x2713;</span> AI never makes purchasing decisions for you</li>
+            <li><span class="check">&#x2713;</span> You remain in control at all times with opt-out toggles</li>
+            <li><span class="check">&#x2713;</span> Every AI system is documented with plain-language explanations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Privacy and GDPR Centre -->
+  <section class="feature-section alt" id="privacy">
+    <div class="section-inner">
+      <div class="section-label">Recommendation 4</div>
+      <h2 class="section-title">Your Data, Your Choice</h2>
+      <p class="section-subtitle">StormBreaker Studios is fully GDPR compliant. You have the right to access, download, and delete your data at any time. No waiting periods. No hidden processes. Just honest data rights.</p>
+
+      <div class="feature reverse">
+        <div class="feature-visual animate-on-scroll-right">
+          <div class="mockup">
+            <div class="mockup-header">
+              <span class="mockup-dot red"></span>
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-dot green"></span>
+              <span class="mockup-title">Privacy Centre -- Your Data, Your Choice</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="privacy-row" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                <div class="info" style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="label" style="color:var(--gray-100);font-size:0.85rem;font-weight:500;">Game Progress &amp; Achievements</span>
+                  <span class="desc" style="color:var(--gray-500);font-size:0.75rem;">Saved locally and on your account. Required to play.</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
+              </div>
+              <div class="privacy-row" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                <div class="info" style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="label" style="color:var(--gray-100);font-size:0.85rem;font-weight:500;">Purchase History</span>
+                  <span class="desc" style="color:var(--gray-500);font-size:0.75rem;">Stored securely for receipts and support. Required for purchases.</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
+              </div>
+              <div class="privacy-row" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                <div class="info" style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="label" style="color:var(--gray-100);font-size:0.85rem;font-weight:500;">Gameplay Analytics</span>
+                  <span class="desc" style="color:var(--gray-500);font-size:0.75rem;">Anonymous usage data to improve game balance and fix bugs.</span>
+                </div>
+                <div class="toggle on" role="switch" aria-checked="true" tabindex="0"></div>
+              </div>
+              <div class="privacy-row" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                <div class="info" style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="label" style="color:var(--gray-100);font-size:0.85rem;font-weight:500;">Personalised Recommendations</span>
+                  <span class="desc" style="color:var(--gray-500);font-size:0.75rem;">Optional. Helps us suggest content you might enjoy.</span>
+                </div>
+                <div class="toggle" role="switch" aria-checked="false" tabindex="0"></div>
+              </div>
+              <div class="privacy-row" style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                <div class="info" style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="label" style="color:var(--gray-100);font-size:0.85rem;font-weight:500;">Ad Personalisation</span>
+                  <span class="desc" style="color:var(--gray-500);font-size:0.75rem;">Optional. Controls whether ads are tailored to your interests.</span>
+                </div>
+                <div class="toggle" role="switch" aria-checked="false" tabindex="0"></div>
+              </div>
+            </div>
+            <div class="gdpr-actions">
+              <button class="gdpr-btn primary">&#x1F50D; Manage My Data</button>
+              <button class="gdpr-btn secondary">&#x2B07; Download My Data</button>
+              <button class="gdpr-btn danger">&#x1F5D1; Delete My Data</button>
+            </div>
+          </div>
+        </div>
+        <div class="feature-content animate-on-scroll-left">
+          <h3>Your data rights, guaranteed under GDPR.</h3>
+          <p>Under the General Data Protection Regulation (GDPR), you have the right to access any data StormBreaker holds about you, receive a portable copy, and request permanent deletion. We have built our systems to honour these rights instantly, with no delays, no email ping-pong, and no hidden resistance.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#x2713;</span> <strong>Right to Access</strong> - See exactly what data we hold, why, and how it is used</li>
+            <li><span class="check">&#x2713;</span> <strong>Right to Portability</strong> - Download your data in a machine-readable format</li>
+            <li><span class="check">&#x2713;</span> <strong>Right to Deletion</strong> - Permanently erase your data with one click</li>
+            <li><span class="check">&#x2713;</span> <strong>Right to Object</strong> - Opt out of data processing for analytics and personalisation</li>
+          </ul>
+          <div class="gdpr-rights">
+            <div class="gdpr-right">
+              <div class="icon">&#x1F50D;</div>
+              <h5>Access</h5>
+              <p>View all data associated with your account instantly.</p>
+            </div>
+            <div class="gdpr-right">
+              <div class="icon">&#x2B07;</div>
+              <h5>Portability</h5>
+              <p>Download a copy of your data in JSON format.</p>
+            </div>
+            <div class="gdpr-right">
+              <div class="icon">&#x1F5D1;</div>
+              <h5>Deletion</h5>
+              <p>Permanently erase your account and all associated data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Player Testimonials -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-inner">
+      <div class="section-label">Player Voices</div>
+      <h2 class="section-title center">What our players say about trust and transparency</h2>
+      <p class="section-subtitle center">Real feedback from players who experienced our trust-first redesign across Shadow Siege, Gemcraft Duels, and Rune Runners.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial-quote">I used to assume every mobile game loot system was rigged. Then StormBreaker published the actual drop rates and a personal luck tracker. I checked my history and the numbers matched exactly. That is the kind of honesty that keeps me playing.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">MK</div>
+            <div class="testimonial-info">
+              <div class="name">Marcus K.</div>
+              <div class="game">Shadow Siege player (2 years)</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial-quote">The Privacy Centre changed how I feel about giving my data to a game. I can see exactly what is collected, toggle personalisation off instantly, and download my data in one click. No account creation, no email verification, no friction. This is how every app should handle privacy.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">AL</div>
+            <div class="testimonial-info">
+              <div class="name">Aisha L.</div>
+              <div class="game">Gemcraft Duels player (1 year)</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <p class="testimonial-quote">What impressed me most was the AI transparency log. I can see exactly when the AI is adjusting difficulty or recommending items. More importantly, the page explicitly states that AI never makes purchase decisions. That single sentence rebuilt my trust more than any feature could.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">JP</div>
+            <div class="testimonial-info">
+              <div class="name">James P.</div>
+              <div class="game">Rune Runners player (8 months)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-inner">
+      <h2>Trust is built. One update at a time.</h2>
+      <p>We are rolling out these changes across Shadow Siege, Gemcraft Duels, and Rune Runners. Every update makes the experience more transparent, more fair, and more respectful of your time and data.</p>
+      <a href="#" class="cta-button">See What Changed in Our Latest Update</a>
+      <div class="cta-note">No account required. No email needed. Just honest gaming.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="games">
+      <span>Shadow Siege</span>
+      <span>Gemcraft Duels</span>
+      <span>Rune Runners</span>
+    </div>
+    <p>StormBreaker Studios &mdash; Trust and Transparency. Built for players, not profits.</p>
+  </footer>
+
+  <script>
+    (function() {
+      var hamburger = document.getElementById('hamburger');
+      var navLinks = document.getElementById('navLinks');
+
+      hamburger.addEventListener('click', function() {
+        var isOpen = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', isOpen);
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          navLinks.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.querySelectorAll('.toggle').forEach(function(toggle) {
+        function activate(active) {
+          toggle.classList.toggle('on', active);
+          toggle.setAttribute('aria-checked', active);
+        }
+        toggle.addEventListener('click', function() {
+          activate(!toggle.classList.contains('on'));
+        });
+        toggle.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate(!toggle.classList.contains('on'));
+          }
+        });
+      });
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.10,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
+</body>
+</html>
